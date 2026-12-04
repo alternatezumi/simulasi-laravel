@@ -42,3 +42,18 @@ Mendukung query filter opsional: `?kecamatan=...&zona_id=...&status_peta=...`
   ]
 }
 ```
+
+## 5. Daftar Nama Route (`be-core`)
+| Nama Route | Method & URI | Akses / Middleware | Keterangan |
+| :--- | :--- | :--- | :--- |
+| `peta.index` | `GET /` (dan `GET /peta`) | Publik | Halaman utama peta interaktif |
+| `peta.detail` | `GET /peta/{id}` | Publik | Detail titik parkir (`zona`, `korwil`, `perizinan`) |
+| `api.titik` | `GET /api/titik` | Publik | JSON daftar titik parkir (filter: `kecamatan`, `zona_id`, `status_peta`) |
+| `login` | `GET /login`, `POST /login` | `guest` | Form & proses login 4 role |
+| `logout` | `POST /logout` | `auth` | Keluar dari sesi |
+| `pendaftaran.create` | `GET /pendaftaran` | `auth`, `role:jukir,korwil` | Form pengajuan titik parkir & riwayat |
+| `pendaftaran.store` | `POST /pendaftaran` | `auth`, `role:jukir,korwil` | Simpan pengajuan titik baru (`kuning` / `Pending`) |
+| `verifikasi.index` | `GET /verifikasi` | `auth`, `role:dishub_verif` | Antrean pengajuan `Pending` |
+| `verifikasi.approve` | `POST /verifikasi/{id}/approve` | `auth`, `role:dishub_verif` | Setujui izin (`Approved`, status peta `hijau`) |
+| `verifikasi.reject` | `POST /verifikasi/{id}/reject` | `auth`, `role:dishub_verif` | Tolak izin (`Rejected`, status peta `merah`) |
+

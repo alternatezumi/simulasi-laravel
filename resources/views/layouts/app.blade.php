@@ -19,8 +19,8 @@
           integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
           crossorigin="" />
 
-    <!-- Custom App CSS -->
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <!-- Vite Assets -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     @stack('styles')
 </head>
@@ -73,9 +73,6 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
             integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
             crossorigin=""></script>
-
-    <!-- Core Layout JS (Navbar & Sidebar Dinamis) -->
-    <script src="{{ asset('js/app.js') }}"></script>
 
     @stack('scripts')
 </body>

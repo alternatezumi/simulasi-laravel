@@ -192,5 +192,5 @@
         window.TITIK_DETAIL_BASE_URL = "{{ url('/peta/titik') }}";
         window.PEKANBARU_MAP_DATA = @json($titikParkir ?? null);
     </script>
-    <script src="{{ asset('js/peta-pekanbaru.js') }}"></script>
+    @vite(['resources/js/peta-pekanbaru.js'])
 @endpush

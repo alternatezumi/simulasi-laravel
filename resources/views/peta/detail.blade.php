@@ -154,6 +154,5 @@
     <script>
         window.DETAIL_TITIK_DATA = @json($titikPayload);
     </script>
-    <script src="{{ asset('js/peta-pekanbaru.js') }}"></script>
-    <script src="{{ asset('js/detail-titik-parkir.js') }}"></script>
+    @vite(['resources/js/peta-pekanbaru.js', 'resources/js/detail-titik-parkir.js'])
 @endpush
